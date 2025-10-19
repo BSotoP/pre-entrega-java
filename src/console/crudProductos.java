@@ -26,6 +26,15 @@ public class crudProductos extends crudConsola<Producto> {
         if (opcion == 1) {
             String nombreArticulo = leerString("Nombre del articulo: ");
             double precioArticulo = leerDouble("Precio del articulo: ");
+            int stockArticulo;
+            do{
+                stockArticulo = leerEntero("Stock del articulo: ");
+                if(stockArticulo <= 0){
+                System.out.println("El stock no puede ser negativo.");
+                }
+            
+            }
+            while(stockArticulo <= 0);
 
 
             if (categorias.isEmpty()) {
@@ -49,7 +58,8 @@ public class crudProductos extends crudConsola<Producto> {
                 if(categoriaSeleccionada != null){
                     Articulo articulo = new Articulo(nombreArticulo, 
                                                      precioArticulo, 
-                                                     categoriaSeleccionada);
+                                                     categoriaSeleccionada,
+                                                     stockArticulo);
                     productos.add(articulo);
                     System.out.println("Articulo creado exitosamente.");
                 } else {
@@ -108,10 +118,20 @@ public class crudProductos extends crudConsola<Producto> {
                 double nuevoPrecio = leerDouble("Ingrese el nuevo precio (actual: " + productoSeleccionado.getPrecio() + "): ");
                 productoSeleccionado.setNombre(nuevoNombre);
                 productoSeleccionado.setPrecio(nuevoPrecio);
+            
 
 
                 if(productoSeleccionado instanceof Articulo){
                     Articulo articulo = (Articulo)productoSeleccionado;
+
+                    int stockArticulo;
+                    do{
+                    stockArticulo = leerEntero("Stock del articulo (actual: " + articulo.getStock() + "): ");
+                        if(stockArticulo <= 0){
+                            System.out.println("El stock no puede ser negativo.");
+                        }
+                    }while(stockArticulo <= 0);
+                    articulo.setStock(stockArticulo);
                     System.out.println("¿Quiere cambiar la categoria?: ");
                     System.out.println("1. Sí ");
                     System.out.println("2. No");

@@ -1,10 +1,12 @@
 package domain;
 public class Articulo extends Producto {
     private Categoria categoria;
-
-    public Articulo(String nombre, double precio, Categoria categoria) {
+    private int stock;
+    
+    public Articulo(String nombre, double precio, Categoria categoria, int stock) {
         super(nombre, precio);
         this.categoria = categoria;
+        this.stock = stock;
     }
 
     public Categoria getCategoria() {
@@ -13,6 +15,12 @@ public class Articulo extends Producto {
 
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
+    }
+    public int getStock() {
+        return stock;
+    }
+    public void setStock(int stock) {
+        this.stock = stock;
     }
 
     @Override
@@ -23,7 +31,7 @@ public class Articulo extends Producto {
 
     @Override
     public String toString() {
-        return super.toString() + "\n" + categoria.toString();
+        return super.toString() + "\n-Stock: " + stock + "\n" + categoria.toString();
     }
 
 }
